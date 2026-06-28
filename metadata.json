@@ -1,0 +1,10 @@
+{
+  "name": "Remix: AI Crisis Task Copilot",
+  "description": "Your AI crisis copilot. Uncover structural task lists, timelines, and subtasks from unstructured panicky notes and Hinglish instructions using Gemini API.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

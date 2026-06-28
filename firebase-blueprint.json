@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "Task": {
+      "title": "Task",
+      "description": "A user task with deadlines and subtasks.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "deadline": { "type": "string" },
+        "deadlineTime": { "type": "string" },
+        "priority": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "subtasks": { "type": "array" }
+      },
+      "required": ["id", "title", "createdAt", "completed"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User database profile indicating if the secure container has been initialized.",
+      "type": "object",
+      "properties": {
+        "dbInitialized": { "type": "boolean" },
+        "initializedAt": { "type": "string" }
+      },
+      "required": ["dbInitialized"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User's isolated configuration and database container metadata."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Task blueprints isolated by user UID."
+    }
+  }
+}
